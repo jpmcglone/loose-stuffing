@@ -6,9 +6,9 @@
   <title>Loose Stuffing</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M0 0h26l6 6v26H6l-6-6z' fill='%23140f0b'/><path d='M7 6h6v14h12v6H10l-3-3z' fill='%23ff5a26'/><g fill='%23fff3dc'><circle cx='19' cy='12' r='3.4'/><circle cx='23' cy='9.5' r='2.8'/><circle cx='23.500' cy='13.500' r='2.600'/></g></svg>">
   <link rel="preload" href="/ui/block.ttf" as="font" type="font/ttf" crossorigin>
-  <script type="module" crossorigin src="/assets/index-BCCQvvmW.js"></script>
+  <script type="module" crossorigin src="/assets/index-Cmr9FPIx.js"></script>
   <link rel="modulepreload" crossorigin href="/assets/preload-helper-C-ny4QFw.js">
-  <link rel="stylesheet" crossorigin href="/assets/index-BdFXGUK_.css">
+  <link rel="stylesheet" crossorigin href="/assets/index-CyCn7Rr3.css">
 </head>
 <body>
   <canvas id="view"></canvas>
@@ -87,7 +87,7 @@
     <form id="join">
       <h1 aria-label="Loose Stuffing"><span>Loose</span><b>Stuffing</b></h1>
       <div id="tabs" role="tablist" aria-label="Menu" aria-orientation="vertical">
-        <button type="button" role="tab" data-tab="games" aria-controls="p-games" hidden>Games<small></small></button>
+        <button type="button" role="tab" data-tab="games" aria-controls="p-games" hidden>Servers<small></small></button>
         <button type="button" role="tab" data-tab="match" aria-controls="p-match">Match</button>
         <button type="button" role="tab" data-tab="toy" aria-controls="p-toy">Toy</button>
         <button type="button" role="tab" data-tab="kit" aria-controls="p-kit">Kit</button>
@@ -100,15 +100,16 @@
         <p id="plan"></p>
         <button id="play" type="submit" disabled>Loading</button>
         <button id="leave" type="button" hidden>Leave the match</button>
-        <button id="server" type="button" hidden>Looking for games</button>
+        <button id="server" type="button" hidden disabled>Looking for servers</button>
         <p id="note" role="status"></p>
       </div>
 
       <div id="panels">
-        <section id="p-games" role="tabpanel" aria-label="Games" hidden>
-          <h2>Join a game</h2>
+        <section id="p-games" role="tabpanel" aria-label="Servers" hidden>
+          <h2>Find a server</h2>
           <div id="games"></div>
-          <p class="hint" id="nogames" role="status">Looking for games.</p>
+          <p class="hint" id="nogames" role="status">Looking for servers.</p>
+          <footer><span id="found" role="status">Looking…</span><button id="refresh" type="button">Refresh</button><button id="join" type="button" disabled>Join</button></footer>
         </section>
         <section id="p-match" role="tabpanel" aria-label="Match">
           <h2>Match</h2>
