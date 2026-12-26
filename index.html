@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Loose Stuffing</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M0 0h26l6 6v26H6l-6-6z' fill='%23140f0b'/><path d='M7 6h6v14h12v6H10l-3-3z' fill='%23ff5a26'/><g fill='%23fff3dc'><circle cx='19' cy='12' r='3.4'/><circle cx='23' cy='9.5' r='2.8'/><circle cx='23.500' cy='13.500' r='2.600'/></g></svg>">
+  <link rel="preload" href="/ui/block.ttf" as="font" type="font/ttf" crossorigin>
+  <script type="module" crossorigin src="/assets/index-vN_y5WKc.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/preload-helper-C-ny4QFw.js">
+  <link rel="stylesheet" crossorigin href="/assets/index-DaD4_5qy.css">
+</head>
+<body>
+  <canvas id="view"></canvas>
+  <canvas id="veil" aria-hidden="true"></canvas>
+
+  <div id="hud" hidden>
+    <div id="press"></div>
+    <div id="low"></div>
+    <div id="hurt"></div>
+    <div id="dazed"></div>
+    <div id="aimed"></div>
+    <canvas id="cross"></canvas>
+    <div id="scope"><canvas></canvas></div>
+    <div id="mark"></div>
+    <div id="hits"></div>
+    <div id="marks"></div>
+
+    <div id="clock">
+      <div class="side red"><img alt="" hidden><p><b>0</b><small></small></p></div>
+      <div class="mid"><strong></strong><small></small></div>
+      <div class="side blue"><img alt="" hidden><p><b>0</b><small></small></p></div>
+    </div>
+    <div id="feed"></div>
+    <div id="chat" aria-live="off"></div>
+
+    <div id="left">
+      <canvas id="map" aria-label="Map"></canvas>
+      <div>
+        <div id="boost" hidden><strong>2×</strong><span>Double damage</span><i></i></div>
+        <div id="life">
+          <img id="face" alt="">
+          <div><strong>100</strong><span id="stance"></span><div class="bar"><i></i></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="right">
+      <div id="guns"><span id="perk" hidden></span></div>
+      <div id="gear">
+        <div id="jacks" title="Jack-in-the-boxes"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#ffc22e" d="M8 9l4-7 4 7z"/><circle cx="12" cy="9" r="3.4" fill="#fff3d9"/><circle cx="12" cy="9.6" r="1.1" fill="#ff5a45"/><rect x="4" y="13" width="16" height="10" rx="1.5" fill="#2aa6e0"/><path fill="#ff5a45" d="M4 16.5h16v3H4z"/></svg><b>2</b><kbd>G</kbd></div>
+        <div id="ammo"><small>Blaster</small><p><strong>12</strong><span>12</span></p><div id="pips"></div></div>
+      </div>
+    </div>
+
+    <div id="kits" hidden><p></p><div></div></div>
+    <div id="reload" hidden><i class="zone"></i><i class="now"></i><span>Tap <kbd>R</kbd> in the gold</span></div>
+    <div id="warn" hidden><kbd>R</kbd> Reload</div>
+    <div id="banner"><span></span><small></small></div>
+    <div id="callout" role="status"></div>
+    <div id="medals"></div>
+
+    <div id="board" hidden>
+      <header><h2></h2><p></p><strong></strong></header>
+      <div id="score"></div>
+      <div id="atlas"><canvas></canvas><p><span>Low</span><i id="legend"></i><span>High</span>
+        <span><b class="dot pad"></b>jump pad</span><span><b class="dot stuffing"></b>extra stuffing</span><span><b class="dot thread"></b>double damage</span><span><b class="dot rocket"></b>rocket</span></p></div>
+    </div>
+    <div id="replay"><h2>Replay</h2><p><img class="face" alt=""><span>Unstuffed by <b></b></span><img class="gun" alt=""><i></i><small></small></p><span class="skip"><kbd>Space</kbd> skip</span></div>
+    <div id="emotes" hidden><p><b></b><small></small></p></div>
+    <div id="results" hidden><h2></h2><p></p><div class="list"></div><div class="medals"></div><footer><small></small><i></i></footer></div>
+    <div id="won"><b></b><small></small></div>
+    <div id="tip" hidden>Your browser isn’t holding the mouse. Click to try again, or rest it near an edge to keep turning. <kbd>Esc</kbd> opens the menu.</div>
+  </div>
+
+  <div id="loading" role="status" aria-label="Loading">
+    <img class="back" src="/ui/house.webp" alt="">
+    <div class="logo"><p><span>Loose</span><b>Stuffing</b></p></div>
+    <div class="where" hidden><p>Next stop</p><h2></h2></div>
+    <div class="seam"><div class="run"><div class="gang"></div><div class="cloth"><i></i></div></div></div>
+    <div class="foot"><p><span class="say">Opening the toy box</span><span class="tip"></span></p><strong><span class="much">0</span><small>%</small></strong></div>
+    <p class="sound" hidden>Click anywhere for the music</p>
+  </div>
+
+  <main id="menu" inert>
+    <form id="join">
+      <h1 aria-label="Loose Stuffing"><span>Loose</span><b>Stuffing</b></h1>
+      <div id="tabs" role="tablist" aria-label="Menu" aria-orientation="vertical">
+        <button type="button" role="tab" data-tab="match" aria-controls="p-match">Match</button>
+        <button type="button" role="tab" data-tab="toy" aria-controls="p-toy">Toy</button>
+        <button type="button" role="tab" data-tab="kit" aria-controls="p-kit">Kit</button>
+        <button type="button" role="tab" data-tab="wardrobe" aria-controls="p-wardrobe">Wardrobe</button>
+        <button type="button" role="tab" data-tab="settings" aria-controls="p-settings">Settings</button>
+        <button type="button" role="tab" data-tab="controls" aria-controls="p-controls">Controls</button>
+      </div>
+
+      <div id="start">
+        <p id="plan"></p>
+        <button id="play" type="submit" disabled>Loading</button>
+        <button id="leave" type="button" hidden>Leave the match</button>
+        <p id="server" role="status" hidden>Looking for the server</p>
+        <p id="note" role="status"></p>
+      </div>
+
+      <div id="panels">
+        <section id="p-match" role="tabpanel" aria-label="Match">
+          <h2>Match</h2>
+          <fieldset id="rules">
+            <label for="mode">Way to play</label><select id="mode"></select>
+            <label for="place">Where</label><select id="place"></select>
+            <label for="sky">When</label><select id="sky"></select>
+          </fieldset>
+          <fieldset id="bots">
+            <label for="fill">Toys in the match, bots fill the gaps</label>
+            <select id="fill"><option value="0">No bots</option><option>4</option><option>6</option><option>8</option><option>12</option><option>16</option></select>
+            <label for="skill">Bots are</label>
+            <select id="skill"><option value="easy">Easy</option><option value="normal">Normal</option><option value="hard">Hard</option></select>
+          </fieldset>
+          <p class="hint" id="host" hidden>Whoever has been here longest sets the match.</p>
+        </section>
+        <section id="p-toy" role="tabpanel" aria-label="Toy">
+          <h2>Toy</h2>
+          <fieldset id="toys"><legend>Pick your toy. Only looks differ.</legend></fieldset>
+          <p id="who" role="status"></p>
+          <label class="field">Name <input id="name" maxlength="14" autocomplete="off" spellcheck="false"></label>
+        </section>
+        <section id="p-kit" role="tabpanel" aria-label="Kit">
+          <h2>Kit</h2>
+          <div id="kit"></div>
+        </section>
+        <section id="p-wardrobe" role="tabpanel" aria-label="Wardrobe">
+          <h2>Wardrobe</h2>
+          <div id="wardrobe"><p class="hint">Earned by playing. Nothing here changes how you fight.</p><div class="rows"></div></div>
+        </section>
+        <section id="p-settings" role="tabpanel" aria-label="Settings">
+          <h2>Settings</h2>
+          <div id="settings">
+            <label>Mouse speed <input id="sens" type="range" min="0.2" max="3" step="0.05"><output></output></label>
+            <label>Field of view <input id="fov" type="range" min="80" max="120" step="1"><output></output></label>
+            <label>Volume <input id="vol" type="range" min="0" max="1" step="0.05"><output></output></label>
+            <label>Music <input id="music" type="range" min="0" max="1" step="0.05"><output></output></label>
+            <label>Announcer <input id="voice" type="range" min="0" max="1" step="0.05"><output></output></label>
+            <label>Camera shake <input id="quake" type="range" min="0" max="1.5" step="0.05"><output></output></label>
+            <label>Display size <input id="size" type="range" min="0.8" max="1.3" step="0.05"><output></output></label>
+            <div><label for="aim">Crosshair</label><select id="aim"><option value="#ffffff">White</option><option value="#7dff5a">Green</option><option value="#ffe14a">Yellow</option><option value="#4ff0ff">Cyan</option><option value="#ff7be5">Pink</option></select></div>
+            <div><label for="talk">Bot trash talk</label><select id="talk"><option value="on">On</option><option value="off">Off</option></select></div>
+            <div><label for="gfx">Graphics</label><select id="gfx"><option value="high">Best</option><option value="low">Faster</option></select></div>
+          </div>
+        </section>
+        <section id="p-controls" role="tabpanel" aria-label="Controls">
+          <h2>Controls</h2>
+          <div id="keys">
+            <h3>Move</h3>
+            <p><span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></span>Walk</p>
+            <p><span><kbd>Shift</kbd></span>Sprint</p>
+            <p><span><kbd>Space</kbd></span>Jump, and again in the air</p>
+            <p><span><kbd>C</kbd></span>Crouch. In a sprint: kick slide</p>
+            <p><span><kbd>E</kbd></span>Dodge</p>
+            <p><span>Jump and blast your feet</span>Rocket jump</p>
+            <p><span>Jump at a wall</span>Run along it</p>
+            <p><span>Jump at the washing line</span>Ride it</p>
+            <h3 class="next">Fight</h3>
+            <p><span><kbd>Click</kbd></span>Shoot</p>
+            <p><span><kbd>Right click</kbd></span>Zoom</p>
+            <p><span><kbd>R</kbd></span>Reload. Tap again in the gold</p>
+            <p><span><kbd>G</kbd></span>Throw a jack-in-the-box</p>
+            <p><span><kbd>V</kbd></span>Whack with a pillow</p>
+            <p><span><kbd>1</kbd><kbd>2</kbd> or wheel</span>Change gun</p>
+            <p><span><kbd>Q</kbd></span>Last gun</p>
+            <h3>The rest</h3>
+            <p><span>Hold <kbd>Tab</kbd></span>Scores and map</p>
+            <p><span>Hold <kbd>T</kbd></span>Emotes</p>
+            <p><span><kbd>B</kbd></span>Change kit</p>
+            <p><span>Shoot a switch</span>Lights off</p>
+          </div>
+        </section>
+      </div>
+    </form>
+  </main>
+</body>
+</html>
