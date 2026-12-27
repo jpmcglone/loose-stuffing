@@ -6,9 +6,9 @@
   <title>Loose Stuffing</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M0 0h26l6 6v26H6l-6-6z' fill='%23140f0b'/><path d='M7 6h6v14h12v6H10l-3-3z' fill='%23ff5a26'/><g fill='%23fff3dc'><circle cx='19' cy='12' r='3.4'/><circle cx='23' cy='9.5' r='2.8'/><circle cx='23.500' cy='13.500' r='2.600'/></g></svg>">
   <link rel="preload" href="/ui/block.ttf" as="font" type="font/ttf" crossorigin>
-  <script type="module" crossorigin src="/assets/index-C7LVxZmd.js"></script>
-  <link rel="modulepreload" crossorigin href="/assets/preload-helper-DZbY1EmK.js">
-  <link rel="stylesheet" crossorigin href="/assets/index-De_KcNRH.css">
+  <script type="module" crossorigin src="/assets/index-BNkkuFGl.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/preload-helper-CU_PJB23.js">
+  <link rel="stylesheet" crossorigin href="/assets/index-BrltnjZ4.css">
 </head>
 <body>
   <canvas id="view"></canvas>
@@ -16,7 +16,7 @@
 
   <div id="hud" hidden>
     <div id="press"></div>
-    <div id="low"></div>
+    <div id="low"><i></i></div>
     <div id="hurt"></div>
     <div id="dazed"></div>
     <div id="aimed"></div>
@@ -39,6 +39,8 @@
       <canvas id="map" aria-label="Map"></canvas>
       <div>
         <div id="boost" hidden><strong>2×</strong><span>Double damage</span><i></i></div>
+        <div id="fuel" hidden><strong>Jetpack</strong><i></i></div>
+        <div id="car" hidden><strong></strong><i></i></div>
         <div id="life">
           <img id="face" alt="">
           <div><strong>100</strong><span id="stance"></span><div class="bar"><i></i></div></div>
@@ -54,9 +56,10 @@
       </div>
     </div>
 
-    <div id="kits" hidden><p></p><div></div><footer>Change it: <kbd>Q</kbd> first gun <kbd>E</kbd> second gun <kbd>F</kbd> perk</footer></div>
-    <div id="fresh" hidden><kbd>B</kbd> Change your kit</div>
+    <div id="kits" hidden><p></p><div></div><footer><kbd>B</kbd> Change the guns and perk</footer></div>
+    <div id="fresh" hidden><kbd>B</kbd> Change your loadout</div>
     <div id="reload" hidden><i class="zone"></i><i class="now"></i><span>Tap <kbd>R</kbd> in the gold</span></div>
+    <div id="ride" hidden><kbd>F</kbd> <span></span></div>
     <div id="warn" hidden><kbd>R</kbd> Reload</div>
     <div id="banner"><span></span><small></small></div>
     <div id="callout" role="status"></div>
@@ -66,7 +69,7 @@
       <header><h2></h2><p></p><strong></strong></header>
       <div id="score"></div>
       <div id="atlas"><canvas></canvas><p><span>Low</span><i id="legend"></i><span>High</span>
-        <span><b class="dot pad"></b>jump pad</span><span><b class="dot stuffing"></b>extra stuffing</span><span><b class="dot thread"></b>double damage</span><span><b class="dot rocket"></b>rocket</span><span><b class="dot golden"></b>golden gun</span></p></div>
+        <span><b class="dot pad"></b>jump pad</span><span><b class="dot stuffing"></b>extra stuffing</span><span><b class="dot thread"></b>double damage</span><span><b class="dot rocket"></b>rocket</span><span><b class="dot golden"></b>golden gun</span><span><b class="dot jet"></b>jetpack</span></p></div>
     </div>
     <div id="replay"><h2>Replay</h2><p><img class="face" alt=""><span>Unstuffed by <b></b></span><img class="gun" alt=""><i></i><small></small></p><span class="skip"><kbd>Space</kbd> skip</span></div>
     <div id="emotes" hidden><p><b></b><small></small></p></div>
@@ -75,6 +78,8 @@
     <div id="link" role="status" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" d="M3 9a13 13 0 0 1 18 0M7 13.5a7 7 0 0 1 10 0"/><circle cx="12" cy="18.5" r="1.9" fill="currentColor"/></svg><span></span></div>
     <div id="tip" hidden>Your browser isn’t holding the mouse. Click to try again, or rest it near an edge to keep turning. <kbd>Esc</kbd> opens the menu.</div>
   </div>
+
+  <div id="loadout" role="dialog" aria-label="Loadout" hidden><button type="button" class="done">Done <kbd>B</kbd></button></div>
 
   <div id="loading" role="status" aria-label="Loading">
     <img class="back" src="/ui/house.webp" alt="">
@@ -92,7 +97,7 @@
         <button type="button" role="tab" data-tab="games" aria-controls="p-games" hidden>Servers<small></small></button>
         <button type="button" role="tab" data-tab="match" aria-controls="p-match">Match</button>
         <button type="button" role="tab" data-tab="toy" aria-controls="p-toy">Toy</button>
-        <button type="button" role="tab" data-tab="kit" aria-controls="p-kit">Kit</button>
+        <button type="button" role="tab" data-tab="kit" aria-controls="p-kit">Loadout</button>
         <button type="button" role="tab" data-tab="wardrobe" aria-controls="p-wardrobe">Wardrobe</button>
         <button type="button" role="tab" data-tab="settings" aria-controls="p-settings">Settings</button>
         <button type="button" role="tab" data-tab="controls" aria-controls="p-controls">Controls</button>
@@ -133,9 +138,10 @@
           <fieldset id="toys"><legend>Pick your toy. Only looks differ.</legend></fieldset>
           <p id="who" role="status"></p>
           <label class="field">Name <input id="name" maxlength="14" autocomplete="off" spellcheck="false"></label>
+          <p class="hint">You can change it in the middle of a match: press Esc, type, then Enter.</p>
         </section>
-        <section id="p-kit" role="tabpanel" aria-label="Kit">
-          <h2>Kit</h2>
+        <section id="p-kit" role="tabpanel" aria-label="Loadout">
+          <h2>Loadout</h2>
           <div id="kit"></div>
         </section>
         <section id="p-wardrobe" role="tabpanel" aria-label="Wardrobe">
@@ -155,7 +161,7 @@
             <div><label for="calm">On screen</label><select id="calm"><option value="calm">Only what matters right now</option><option value="full">Everything, all the time</option></select></div>
             <div><label for="aim">Crosshair</label><select id="aim"><option value="#ffffff">White</option><option value="#7dff5a">Green</option><option value="#ffe14a">Yellow</option><option value="#4ff0ff">Cyan</option><option value="#ff7be5">Pink</option></select></div>
             <div><label for="talk">Bot trash talk</label><select id="talk"><option value="on">On</option><option value="off">Off</option></select></div>
-            <div><label for="gfx">Graphics</label><select id="gfx"><option value="high">Best</option><option value="low">Faster</option></select></div>
+            <div><label for="gfx">Graphics</label><select id="gfx"><option value="auto">Automatic</option><option value="high">Best</option><option value="low">Faster</option></select></div>
           </div>
         </section>
         <section id="p-controls" role="tabpanel" aria-label="Controls">
@@ -170,18 +176,21 @@
             <p><span>Jump and blast your feet</span>Rocket jump</p>
             <p><span>Jump at a wall</span>Run along it</p>
             <p><span>Jump at the washing line</span>Ride it</p>
+            <p><span>Jetpack: hold <kbd>Space</kbd> on the second jump</span>Fly</p>
             <h3 class="next">Fight</h3>
             <p><span><kbd>Click</kbd></span>Shoot</p>
             <p><span><kbd>Right click</kbd></span>Zoom</p>
-            <p><span><kbd>R</kbd></span>Reload. Tap again in the gold</p>
-            <p><span><kbd>G</kbd></span>Throw a jack-in-the-box</p>
+            <p><span><kbd>R</kbd></span>Reload (an empty gun does it by itself). Tap again in the gold</p>
+            <p><span><kbd>G</kbd></span>Throw a grenade (jack-in-the-box)</p>
+            <p><span><kbd>F</kbd></span>Get in or out of a car</p>
             <p><span><kbd>V</kbd></span>Whack with a pillow</p>
             <p><span><kbd>1</kbd><kbd>2</kbd> or wheel</span>Change gun</p>
             <p><span><kbd>Q</kbd></span>Last gun</p>
+            <p><span>Seam Ripper: <kbd>Right click</kbd> near someone</span>Lunge</p>
             <h3>The rest</h3>
             <p><span>Hold <kbd>Tab</kbd></span>Scores and map</p>
             <p><span>Hold <kbd>T</kbd></span>Emotes</p>
-            <p><span><kbd>B</kbd></span>Change kit</p>
+            <p><span><kbd>B</kbd></span>Change your loadout</p>
             <p><span>Shoot a switch</span>Lights off</p>
           </div>
         </section>
