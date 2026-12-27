@@ -6,9 +6,9 @@
   <title>Loose Stuffing</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M0 0h26l6 6v26H6l-6-6z' fill='%23140f0b'/><path d='M7 6h6v14h12v6H10l-3-3z' fill='%23ff5a26'/><g fill='%23fff3dc'><circle cx='19' cy='12' r='3.4'/><circle cx='23' cy='9.5' r='2.8'/><circle cx='23.500' cy='13.500' r='2.600'/></g></svg>">
   <link rel="preload" href="/ui/block.ttf" as="font" type="font/ttf" crossorigin>
-  <script type="module" crossorigin src="/assets/index-0wmn6s3O.js"></script>
-  <link rel="modulepreload" crossorigin href="/assets/preload-helper-C-ny4QFw.js">
-  <link rel="stylesheet" crossorigin href="/assets/index-CzAM0XtJ.css">
+  <script type="module" crossorigin src="/assets/index-C7LVxZmd.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/preload-helper-DZbY1EmK.js">
+  <link rel="stylesheet" crossorigin href="/assets/index-De_KcNRH.css">
 </head>
 <body>
   <canvas id="view"></canvas>
@@ -22,6 +22,7 @@
     <div id="aimed"></div>
     <canvas id="cross"></canvas>
     <div id="scope"><canvas></canvas></div>
+    <div id="pinned" hidden><b></b></div>
     <div id="mark"></div>
     <div id="hits"></div>
     <div id="marks"></div>
@@ -49,11 +50,12 @@
       <div id="guns"><span id="perk" hidden></span></div>
       <div id="gear">
         <div id="jacks" title="Jack-in-the-boxes"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#ffc22e" d="M8 9l4-7 4 7z"/><circle cx="12" cy="9" r="3.4" fill="#fff3d9"/><circle cx="12" cy="9.6" r="1.1" fill="#ff5a45"/><rect x="4" y="13" width="16" height="10" rx="1.5" fill="#2aa6e0"/><path fill="#ff5a45" d="M4 16.5h16v3H4z"/></svg><b>2</b><kbd>G</kbd></div>
-        <div id="ammo"><small>Blaster</small><p><strong>12</strong><span>12</span></p><div id="pips"></div></div>
+        <div id="ammo"><small>Blaster</small><p><img id="gun" alt=""><strong>12</strong><span>12</span></p><div id="pips"></div></div>
       </div>
     </div>
 
-    <div id="kits" hidden><p></p><div></div></div>
+    <div id="kits" hidden><p></p><div></div><footer>Change it: <kbd>Q</kbd> first gun <kbd>E</kbd> second gun <kbd>F</kbd> perk</footer></div>
+    <div id="fresh" hidden><kbd>B</kbd> Change your kit</div>
     <div id="reload" hidden><i class="zone"></i><i class="now"></i><span>Tap <kbd>R</kbd> in the gold</span></div>
     <div id="warn" hidden><kbd>R</kbd> Reload</div>
     <div id="banner"><span></span><small></small></div>
@@ -64,7 +66,7 @@
       <header><h2></h2><p></p><strong></strong></header>
       <div id="score"></div>
       <div id="atlas"><canvas></canvas><p><span>Low</span><i id="legend"></i><span>High</span>
-        <span><b class="dot pad"></b>jump pad</span><span><b class="dot stuffing"></b>extra stuffing</span><span><b class="dot thread"></b>double damage</span><span><b class="dot rocket"></b>rocket</span></p></div>
+        <span><b class="dot pad"></b>jump pad</span><span><b class="dot stuffing"></b>extra stuffing</span><span><b class="dot thread"></b>double damage</span><span><b class="dot rocket"></b>rocket</span><span><b class="dot golden"></b>golden gun</span></p></div>
     </div>
     <div id="replay"><h2>Replay</h2><p><img class="face" alt=""><span>Unstuffed by <b></b></span><img class="gun" alt=""><i></i><small></small></p><span class="skip"><kbd>Space</kbd> skip</span></div>
     <div id="emotes" hidden><p><b></b><small></small></p></div>
@@ -150,6 +152,7 @@
             <label>Announcer <input id="voice" type="range" min="0" max="1" step="0.05"><output></output></label>
             <label>Camera shake <input id="quake" type="range" min="0" max="1.5" step="0.05"><output></output></label>
             <label>Display size <input id="size" type="range" min="0.8" max="1.3" step="0.05"><output></output></label>
+            <div><label for="calm">On screen</label><select id="calm"><option value="calm">Only what matters right now</option><option value="full">Everything, all the time</option></select></div>
             <div><label for="aim">Crosshair</label><select id="aim"><option value="#ffffff">White</option><option value="#7dff5a">Green</option><option value="#ffe14a">Yellow</option><option value="#4ff0ff">Cyan</option><option value="#ff7be5">Pink</option></select></div>
             <div><label for="talk">Bot trash talk</label><select id="talk"><option value="on">On</option><option value="off">Off</option></select></div>
             <div><label for="gfx">Graphics</label><select id="gfx"><option value="high">Best</option><option value="low">Faster</option></select></div>
