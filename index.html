@@ -6,9 +6,9 @@
   <title>Loose Stuffing</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M0 0h26l6 6v26H6l-6-6z' fill='%23140f0b'/><path d='M7 6h6v14h12v6H10l-3-3z' fill='%23ff5a26'/><g fill='%23fff3dc'><circle cx='19' cy='12' r='3.4'/><circle cx='23' cy='9.5' r='2.8'/><circle cx='23.500' cy='13.500' r='2.600'/></g></svg>">
   <link rel="preload" href="/ui/block.ttf" as="font" type="font/ttf" crossorigin>
-  <script type="module" crossorigin src="/assets/index-w5-fvrU-.js"></script>
-  <link rel="modulepreload" crossorigin href="/assets/preload-helper-CDUPQM9k.js">
-  <link rel="stylesheet" crossorigin href="/assets/index-DWTpbdtr.css">
+  <script type="module" crossorigin src="/assets/index-CHW2xJKB.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/preload-helper-DUsYspmh.js">
+  <link rel="stylesheet" crossorigin href="/assets/index-B58Bm2E6.css">
 </head>
 <body>
   <canvas id="view"></canvas>
@@ -18,6 +18,7 @@
     <div id="press"></div>
     <div id="low"><i></i></div>
     <div id="hurt"></div>
+    <div id="blaze"></div>
     <div id="dazed"></div>
     <div id="aimed"></div>
     <canvas id="cross"></canvas>
@@ -83,9 +84,9 @@
   <div id="loadout" role="dialog" aria-label="Loadout" hidden><button type="button" class="done">Done <kbd>B</kbd></button></div>
 
   <div id="loading" role="status" aria-label="Loading">
-    <img class="back" src="/ui/house.webp" alt="">
+    <img class="back" alt="">
     <div class="logo"><p><span>Loose</span><b>Stuffing</b></p></div>
-    <div class="where" hidden><p>Next stop</p><h2></h2></div>
+    <div class="where" hidden><p></p><h2></h2></div>
     <div class="seam"><div class="run"><div class="gang"></div><div class="cloth"><i></i></div></div></div>
     <div class="foot"><p><span class="say">Opening the toy box</span><span class="tip"></span></p><strong><span class="much">0</span><small>%</small></strong></div>
     <p class="sound" hidden>Click anywhere for the music</p>
@@ -166,6 +167,8 @@
             <div><label for="gfx">Graphics</label><select id="gfx"><option value="auto">Automatic</option><option value="high">Best</option><option value="low">Faster</option></select></div>
             <div><label for="res">Resolution</label><select id="res"><option value="auto">Automatic</option><option value="1080">1080p</option><option value="1440">1440p</option><option value="2160">4K</option></select></div>
             <p class="hint">Higher is sharper but needs a stronger graphics card. Automatic goes up to 1440p. Unless Graphics is on Best, the game lowers it by itself when your computer can't keep up. Faster stays at 1080p or below.</p>
+            <div><label for="blur">Motion blur</label><select id="blur"><option value="off">Off</option><option value="light">Light</option><option value="full">Strong</option></select></div>
+            <p class="hint">Softens walls and scenery while you turn quickly. Players, vehicles and the middle of the screen always stay sharp, and so does everything while you look down a sight.</p>
             <div><label for="share">Speed reports</label><select id="share"><option value="on">On</option><option value="off">Off</option></select></div>
             <p class="hint">While you play online, the game tells whoever hosts it how smoothly it runs for you: frame rate, connection, screen size and graphics card. It goes nowhere else.</p>
           </div>
@@ -188,11 +191,11 @@
             <p><span><kbd>Right click</kbd></span>Zoom</p>
             <p><span><kbd>R</kbd></span>Reload (an empty gun does it by itself). Tap again in the gold</p>
             <p><span><kbd>G</kbd></span>Throw a grenade (jack-in-the-box)</p>
-            <p><span><kbd>F</kbd></span>Get in or out of a car, or use what is in front of you: switches, buttons, the record player. At night: flashlight on or off</p>
+            <p><span><kbd>F</kbd></span>Get in or out of a car, or use what is in front of you: switches, buttons, the record player. Otherwise: flashlight on or off</p>
             <p><span><kbd>V</kbd></span>Whack with a pillow</p>
             <p><span><kbd>1</kbd><kbd>2</kbd> or wheel</span>Change gun</p>
             <p><span><kbd>Q</kbd></span>Last gun</p>
-            <p><span>Seam Ripper: <kbd>Right click</kbd> near someone</span>Lunge</p>
+            <p><span>Glow Sword: <kbd>Right click</kbd> near someone</span>Lunge</p>
             <h3>The rest</h3>
             <p><span>Hold <kbd>Tab</kbd></span>Scores and map</p>
             <p><span>Hold <kbd>T</kbd></span>Emotes</p>
