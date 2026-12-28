@@ -6,9 +6,9 @@
   <title>Loose Stuffing</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M0 0h26l6 6v26H6l-6-6z' fill='%23140f0b'/><path d='M7 6h6v14h12v6H10l-3-3z' fill='%23ff5a26'/><g fill='%23fff3dc'><circle cx='19' cy='12' r='3.4'/><circle cx='23' cy='9.5' r='2.8'/><circle cx='23.500' cy='13.500' r='2.600'/></g></svg>">
   <link rel="preload" href="/ui/block.ttf" as="font" type="font/ttf" crossorigin>
-  <script type="module" crossorigin src="/assets/index-Bl_Wj7W6.js"></script>
-  <link rel="modulepreload" crossorigin href="/assets/preload-helper-DUsYspmh.js">
-  <link rel="stylesheet" crossorigin href="/assets/index-B58Bm2E6.css">
+  <script type="module" crossorigin src="/assets/index-DzWZMrBn.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/preload-helper-D1owHisU.js">
+  <link rel="stylesheet" crossorigin href="/assets/index-B4jki-OH.css">
 </head>
 <body>
   <canvas id="view"></canvas>
@@ -35,6 +35,7 @@
     </div>
     <div id="feed"></div>
     <div id="chat" aria-live="off"></div>
+    <div id="type" hidden><b></b><input type="text" aria-label="Message" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="send"></div>
 
     <div id="left">
       <canvas id="map" aria-label="Map"></canvas>
@@ -163,6 +164,7 @@
             <label>Display size <input id="size" type="range" min="0.8" max="1.3" step="0.05"><output></output></label>
             <div><label for="calm">On screen</label><select id="calm"><option value="calm">Only what matters right now</option><option value="full">Everything, all the time</option></select></div>
             <div><label for="aim">Crosshair</label><select id="aim"><option value="#ffffff">White</option><option value="#7dff5a">Green</option><option value="#ffe14a">Yellow</option><option value="#4ff0ff">Cyan</option><option value="#ff7be5">Pink</option></select></div>
+            <div><label for="chatter">Player chat</label><select id="chatter"><option value="on">On</option><option value="off">Off</option></select></div>
             <div><label for="talk">Bot trash talk</label><select id="talk"><option value="on">On</option><option value="off">Off</option></select></div>
             <div><label for="gfx">Graphics</label><select id="gfx"><option value="auto">Automatic</option><option value="high">Best</option><option value="low">Faster</option></select></div>
             <div><label for="res">Resolution</label><select id="res"><option value="auto">Automatic</option><option value="1080">1080p</option><option value="1440">1440p</option><option value="2160">4K</option></select></div>
@@ -198,7 +200,9 @@
             <p><span>Glow Sword: <kbd>Right click</kbd> near someone</span>Lunge</p>
             <h3>The rest</h3>
             <p><span>Hold <kbd>Tab</kbd></span>Scores and map</p>
-            <p><span>Hold <kbd>T</kbd></span>Emotes</p>
+            <p><span><kbd>T</kbd></span>Chat with everyone</p>
+            <p><span><kbd>Y</kbd></span>Chat with your team</p>
+            <p><span>Hold <kbd>X</kbd></span>Emotes</p>
             <p><span><kbd>B</kbd></span>Change your loadout</p>
             <p><span>Shoot a switch</span>Lights off</p>
             <p><span><kbd>F3</kbd></span>How smoothly the game runs, in numbers</p>
