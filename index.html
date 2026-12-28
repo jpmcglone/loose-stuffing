@@ -4,11 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Loose Stuffing</title>
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M0 0h26l6 6v26H6l-6-6z' fill='%23140f0b'/><path d='M7 6h6v14h12v6H10l-3-3z' fill='%23ff5a26'/><g fill='%23fff3dc'><circle cx='19' cy='12' r='3.4'/><circle cx='23' cy='9.5' r='2.8'/><circle cx='23.500' cy='13.500' r='2.600'/></g></svg>">
+  <link rel="icon" href="/favicon.ico" sizes="16x16 24x24 32x32 48x48">
+  <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="preload" href="/ui/block.ttf" as="font" type="font/ttf" crossorigin>
-  <script type="module" crossorigin src="/assets/index-DzWZMrBn.js"></script>
-  <link rel="modulepreload" crossorigin href="/assets/preload-helper-D1owHisU.js">
-  <link rel="stylesheet" crossorigin href="/assets/index-B4jki-OH.css">
+  <script type="module" crossorigin src="/assets/index-B9xcYgnu.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/preload-helper-DQ1gU3a8.js">
+  <link rel="stylesheet" crossorigin href="/assets/index-fO4oIPL3.css">
 </head>
 <body>
   <canvas id="view"></canvas>
@@ -58,7 +60,8 @@
       </div>
     </div>
 
-    <div id="kits" hidden><p></p><div></div><footer><kbd>B</kbd> Change the guns and perk</footer></div>
+    <div id="lesson" role="status" hidden></div>
+    <div id="kits" hidden><q id="mended" hidden></q><p></p><div></div><footer><kbd>B</kbd> Change the guns and perk</footer></div>
     <div id="fresh" hidden><kbd>B</kbd> Change your loadout</div>
     <div id="reload" hidden><i class="zone"></i><i class="now"></i><span>Tap <kbd>R</kbd> in the gold</span></div>
     <div id="ride" hidden><kbd>F</kbd> <span></span></div>
@@ -76,7 +79,9 @@
     </div>
     <div id="replay"><h2>Replay</h2><p><img class="face" alt=""><span>Unstuffed by <b></b></span><img class="gun" alt=""><i></i><small></small></p><span class="skip"><kbd>Space</kbd> skip</span></div>
     <div id="emotes" hidden><p><b></b><small></small></p></div>
-    <div id="results" hidden><h2></h2><p></p><div class="list"></div><div class="medals"></div><footer><small></small><i></i></footer></div>
+    <div id="results" hidden><h2></h2><p></p><div class="list"></div><div class="medals"></div><p id="swept" hidden><span></span><i></i></p><footer><small></small><button id="clip" type="button" hidden><kbd>K</kbd> Save the play of the match</button><i></i></footer></div>
+    <div id="vote" hidden><p></p><div></div></div>
+    <div id="spy" hidden><img class="face" alt=""><p><small>Watching</small><b></b><i></i></p><span></span></div>
     <div id="won"><b></b><small></small></div>
     <div id="link" role="status" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" d="M3 9a13 13 0 0 1 18 0M7 13.5a7 7 0 0 1 10 0"/><circle cx="12" cy="18.5" r="1.9" fill="currentColor"/></svg><span></span></div>
     <div id="tip" hidden>Your browser isn’t holding the mouse. Click to try again, or rest it near an edge to keep turning. <kbd>Esc</kbd> opens the menu.</div>
@@ -102,13 +107,18 @@
         <button type="button" role="tab" data-tab="toy" aria-controls="p-toy">Toy</button>
         <button type="button" role="tab" data-tab="kit" aria-controls="p-kit">Loadout</button>
         <button type="button" role="tab" data-tab="wardrobe" aria-controls="p-wardrobe">Wardrobe</button>
+        <button type="button" role="tab" data-tab="records" aria-controls="p-records">Records</button>
+        <button type="button" role="tab" data-tab="scrapbook" aria-controls="p-scrapbook">Scrapbook</button>
         <button type="button" role="tab" data-tab="settings" aria-controls="p-settings">Settings</button>
         <button type="button" role="tab" data-tab="controls" aria-controls="p-controls">Controls</button>
       </div>
 
       <div id="start">
         <p id="plan"></p>
+        <p id="asked" role="status" hidden></p>
         <button id="play" type="submit" disabled>Loading</button>
+        <button id="invite" type="button" hidden>Invite a friend<small>Copies a link into this match</small></button>
+        <button id="drill" type="button">Practice<small></small></button>
         <button id="leave" type="button" hidden>Leave the match</button>
         <button id="server" type="button" hidden disabled>Looking for servers</button>
         <div id="card" role="status" hidden><b></b><span></span><button type="button">Don't show this again</button></div>
@@ -120,7 +130,7 @@
           <h2>Find a server</h2>
           <div id="games"></div>
           <p class="hint" id="nogames" role="status">Looking for servers.</p>
-          <footer><span id="found" role="status">Looking…</span><button id="refresh" type="button">Refresh</button><button id="enlist" type="button" disabled>Join</button></footer>
+          <footer><span id="found" role="status">Looking…</span><button id="refresh" type="button">Refresh</button><button id="look" type="button" disabled>Watch</button><button id="enlist" type="button" disabled>Join</button></footer>
         </section>
         <section id="p-match" role="tabpanel" aria-label="Match">
           <h2>Match</h2>
@@ -135,6 +145,7 @@
             <label for="skill">Bots are</label>
             <select id="skill"><option value="easy">Easy</option><option value="normal">Normal</option><option value="hard">Hard</option></select>
           </fieldset>
+          <div id="drilling" hidden><p>You are in the Mending Room. Nobody keeps score here, and nothing you do counts towards hats, records or the table, except getting all the way round.</p><button id="restart" type="button">Start from the first step</button></div>
           <p class="hint" id="host" hidden>Whoever has been here longest sets the match.</p>
         </section>
         <section id="p-toy" role="tabpanel" aria-label="Toy">
@@ -151,6 +162,27 @@
         <section id="p-wardrobe" role="tabpanel" aria-label="Wardrobe">
           <h2>Wardrobe</h2>
           <div id="wardrobe"><p class="hint">Earned by playing. Nothing here changes how you fight.</p><div class="rows"></div></div>
+        </section>
+        <section id="p-records" role="tabpanel" aria-label="Records">
+          <h2>Records</h2>
+          <div id="mine"></div>
+          <div id="span" role="group" aria-label="Which table"><h3>Everybody online</h3><button type="button" value="week">This week</button><button type="button" value="all">All time</button></div>
+          <div id="table"></div>
+          <h3>Your records on another computer</h3>
+          <p class="hint" id="copyhint"></p>
+          <div id="carrying"><button id="carry" type="button">Copy my code</button><div id="code"><input type="text" aria-label="A code from another computer" placeholder="I have a code" maxlength="40" autocomplete="off" spellcheck="false"><button type="button">Use it</button></div></div>
+          <footer><label><input id="hide" type="checkbox">Keep me out of the table</label><button id="forget" type="button">Forget me</button></footer>
+          <p id="told" role="status"></p>
+        </section>
+        <section id="p-scrapbook" role="tabpanel" aria-label="Scrapbook">
+          <h2>Scrapbook</h2>
+          <p class="hint">There are notes everywhere, and somebody left them for a reason. Go up to one and it is yours.</p>
+          <div id="giant" hidden><b></b><span></span><i></i></div>
+          <div id="pages" role="group" aria-label="Place"></div>
+          <div id="pins"></div>
+          <div id="one" hidden></div>
+          <h3>What it all comes to</h3>
+          <ol id="sum"></ol>
         </section>
         <section id="p-settings" role="tabpanel" aria-label="Settings">
           <h2>Settings</h2>
@@ -171,6 +203,8 @@
             <p class="hint">Higher is sharper but needs a stronger graphics card. Automatic goes up to 1440p. Unless Graphics is on Best, the game lowers it by itself when your computer can't keep up. Faster stays at 1080p or below.</p>
             <div><label for="blur">Motion blur</label><select id="blur"><option value="off">Off</option><option value="light">Light</option><option value="full">Strong</option></select></div>
             <p class="hint">Softens walls and scenery while you turn quickly. Players, vehicles and the middle of the screen always stay sharp, and so does everything while you look down a sight.</p>
+            <div><label for="clips">Play of the match</label><select id="clips"><option value="on">Make a video of it</option><option value="off">Only show it</option></select></div>
+            <p class="hint">The video stays on your computer. Press K at the end of a match to save it.</p>
             <div><label for="share">Speed reports</label><select id="share"><option value="on">On</option><option value="off">Off</option></select></div>
             <p class="hint">While you play online, the game tells whoever hosts it how smoothly it runs for you: frame rate, connection, screen size and graphics card. It goes nowhere else.</p>
           </div>
@@ -205,6 +239,9 @@
             <p><span>Hold <kbd>X</kbd></span>Emotes</p>
             <p><span><kbd>B</kbd></span>Change your loadout</p>
             <p><span>Shoot a switch</span>Lights off</p>
+            <p><span>While you are out: <kbd>Right click</kbd></span>Watch the next player</p>
+            <p><span>After a match: <kbd>1</kbd><kbd>2</kbd><kbd>3</kbd></span>Vote for what comes next</p>
+            <p><span>After a match: <kbd>K</kbd></span>Save the play of the match as a video</p>
             <p><span><kbd>F3</kbd></span>How smoothly the game runs, in numbers</p>
           </div>
         </section>
